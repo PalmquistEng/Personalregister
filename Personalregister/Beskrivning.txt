@@ -1,0 +1,20 @@
+Svar på uppgift 1 och 2
+
+Klasser som bör ingå
+
+Employee // information om en anställd
+- Id (int)
+- Name (string)
+- YearlySalary (decimal)
+- ToTableRecord(int namePadding, int salaryPadding) // Metod som returnerar en sträng som representerar anställdens information i tabellformat
+- ToString() // Metod som returnerar en sträng som representerar anställdens information i ett mer läsbart format
+
+PrintConfig // Parametrar som styr hur utskriften ska se ut, ej nödvänding men snyggt att ha
+- NamePadding (int)
+- SalaryPadding (int)
+- NumberOfDashes (int)
+
+Menu // Hanterar menyval och utskrift av register
+- RunMenu() // Metod som kör menyn
+- PrintEmployeeRegister(List<Employee> employeeRegister, PrintConfig config) // Metod som skriver ut register
+- AddEmployee(List<Employee> employeeRegister) // Metod som lägger till en anställd i registret

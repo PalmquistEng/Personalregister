@@ -6,6 +6,14 @@ namespace Personalregister
 {
     public class Employee
     {
+        public Employee() { }
+        public Employee(int id, string name, decimal yearlySalary)
+        {
+            Id = id;
+            Name = name;
+            YearlySalary = yearlySalary;
+        }
+
         public int Id { get; set; }
         public string Name { get; set; }
         public decimal YearlySalary { get; set; }
@@ -15,7 +23,7 @@ namespace Personalregister
             decimal monthlySalary = YearlySalary / 12;
             return $"{Name}\t{YearlySalary.ToString("F2")}\t{monthlySalary.ToString("F2")}";
         }
-        public string ToTableRecord(int namePadding, int salaryPadding)
+        public string ToTableString(int namePadding, int salaryPadding)
         {
             decimal monthlySalary = YearlySalary / 12;
             return $"{Name.PadRight(namePadding)}{YearlySalary.ToString("F2").PadRight(salaryPadding)}{monthlySalary.ToString("F2")}";

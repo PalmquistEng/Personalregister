@@ -20,10 +20,25 @@ namespace Personalregister
             Console.Write("Ange namn på anställd: ");
             string name = Console.ReadLine();
 
-            Console.Write("Ange årslön för anställd: ");
-            decimal salary = Convert.ToDecimal(Console.ReadLine());
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Namnet kan inte vara tomt. Försök igen.");
+                AddEmployee(employeeRegister);
+                return;
+            }
 
-            Employee employee = new Employee { Name = name, YearlySalary = salary };
+            Console.Write($"Ange årslön för {name}: ");
+            string salaryInput = Console.ReadLine();
+
+            if (!decimal.TryParse(salaryInput, out decimal salary))
+            {
+                Console.WriteLine("Ogiltig inmatning för årslön. Försök igen.");
+                AddEmployee(employeeRegister);
+                return;
+            }
+            int id = employeeRegister.Count + 1; // This can be improved to ensure unique IDs
+
+            Employee employee = new Employee(id, name, salary);
             employeeRegister.Add(employee);
         }
 
@@ -73,7 +88,7 @@ namespace Personalregister
 
             foreach (var employee in employeeRegister)
             {
-                Console.WriteLine(employee.ToTableRecord(config.NamePadding, config.SalaryPadding));
+                Console.WriteLine(employee.ToTableString(config.NamePadding, config.SalaryPadding));
             }
 
             PrintTableFooter(config);
