@@ -9,6 +9,8 @@ Employee // information om en anställd
 - ToTableRecord(int namePadding, int salaryPadding) // Metod som returnerar en sträng som representerar anställdens information i tabellformat
 - ToString() // Metod som returnerar en sträng som representerar anställdens information i ett mer läsbart format
 
+List<Employee> employeeRegister // Lista som innehåller alla anställda
+
 PrintConfig // Parametrar som styr hur utskriften ska se ut, ej nödvänding men snyggt att ha
 - NamePadding (int)
 - SalaryPadding (int)
